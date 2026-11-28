@@ -46,7 +46,6 @@ import serverutils.lib.util.ServerUtils;
 import serverutils.lib.util.StringUtils;
 import serverutils.lib.util.permission.PermissionAPI;
 import serverutils.net.MessageUpdateTabName;
-import serverutils.net.TabHeaderFooterSync;
 import serverutils.task.backup.BackupTask;
 
 @EventBusSubscriber
@@ -92,8 +91,6 @@ public class ServerUtilitiesPlayerEventHandler {
             MessageUpdateTabName.sendOnlinePlayersTo(player);
         }
 
-        TabHeaderFooterSync.sendToPlayer(player);
-
         TabProfileTracker.sendAllTo(player.mcServer, player);
     }
 
@@ -101,6 +98,7 @@ public class ServerUtilitiesPlayerEventHandler {
     public static void onPlayerLoggedOut(ForgePlayerLoggedOutEvent event) {
         BackupTask.newPlayerActivity();
         EntityPlayerMP player = event.getPlayer().getPlayer();
+        BackupTask.onPlayerLoggedOut(player.mcServer, player);
 
         if (ClaimedChunks.isActive()) {
             ClaimedChunks.instance.markDirty();
