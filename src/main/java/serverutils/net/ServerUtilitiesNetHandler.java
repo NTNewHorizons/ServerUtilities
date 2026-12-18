@@ -31,6 +31,7 @@ public class ServerUtilitiesNetHandler {
         GENERAL.register(new MessageAdminTeamPlayerList());
         GENERAL.register(new MessageAdminTeamClaimsList());
         GENERAL.register(new MessageTabProfiles());
+        GENERAL.register(new MessageWorldBorder());
 
         CLAIMS.register(new MessageClaimedChunksRequest());
         CLAIMS.register(new MessageClaimedChunksUpdate());

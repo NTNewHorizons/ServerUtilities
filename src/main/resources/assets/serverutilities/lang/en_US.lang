@@ -227,6 +227,9 @@ serverutilities.pregen=Pregen
 serverutilities.pregen.chunkspertick=Chunks Per Tick
 serverutilities.pregen.timelimitms=Time Limit In ms
 
+serverutilities.world_border=World Border
+serverutilities.world_border.enabled=Enabled
+
 serverutilities.server_info=Server Info
 serverutilities.server_info.difficulty=Difficulty
 serverutilities.server_info.admin_quick_access=Admin Quick Access
@@ -569,6 +572,29 @@ commands.pregen.start.usage_server=/pregen start <x> <z> <radius>
 commands.pregen.start.usage_client=/pregen start <x> <z> <radius> or /pregen start <radius>
 commands.pregen.stop.usage=/pregen stop
 commands.pregen.progress.usage=/pregen progress
+
+commands.worldborder.usage=/worldborder [in <dimension>] <add|set|center|damage|warning|get> ...
+commands.worldborder.unknown_dimension=Unknown dimension %s
+commands.worldborder.center.success=World border center set to %s, %s
+commands.worldborder.center.failed=Nothing changed: the world border is already centered there
+commands.worldborder.damage.amount.success=World border damage set to %s per block per second
+commands.worldborder.damage.amount.failed=Nothing changed: the world border damage is already that amount
+commands.worldborder.damage.buffer.success=World border damage buffer set to %s blocks
+commands.worldborder.damage.buffer.failed=Nothing changed: the world border damage buffer is already that distance
+commands.worldborder.get=The world border is %s blocks wide, centered at %s, %s
+commands.worldborder.set.failed.nochange=Nothing changed: the world border is already that size
+commands.worldborder.set.failed.small=The world border must be at least 1 block wide
+commands.worldborder.set.failed.big=The world border cannot be wider than %s blocks
+commands.worldborder.set.failed.far=The world border cannot be farther out than %s blocks
+commands.worldborder.set.grow=Growing the world border to %s blocks wide over %s seconds
+commands.worldborder.set.shrink=Shrinking the world border to %s blocks wide over %s seconds
+commands.worldborder.set.immediate=World border set to %s blocks wide
+commands.worldborder.warning.distance.success=World border warning distance set to %s blocks
+commands.worldborder.warning.distance.failed=Nothing changed: the world border warning is already that distance
+commands.worldborder.warning.time.success=World border warning time set to %s seconds
+commands.worldborder.warning.time.failed=Nothing changed: the world border warning is already that long
+death.attack.outsideBorder=%1$s went past the edge of the world
+death.attack.outsideBorder.player=%1$s went past the edge of the world while fighting %2$s
 
 # Chunks
 serverutilities.lang.chunks.cant_modify_chunk=Can't modify this chunk!

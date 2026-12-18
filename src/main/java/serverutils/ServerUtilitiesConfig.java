@@ -43,6 +43,7 @@ public class ServerUtilitiesConfig {
     public static final Teams teams = new Teams();
     public static final Tasks tasks = new Tasks();
     public static final Pregen pregen = new Pregen();
+    public static final WorldBorderConfig world_border = new WorldBorderConfig();
     public static final Mixins mixins = new Mixins();
     public static final MOTD motd = new MOTD();
     public static final Transfer transfer = new Transfer();
@@ -830,6 +831,16 @@ public class ServerUtilitiesConfig {
         public long timeLimitNanos() {
             return (long) (timeLimitMs * 1_000_000);
         }
+    }
+
+    public static class WorldBorderConfig {
+
+        @Config.Comment({
+                "Enables the world border (a backport of the modern Minecraft world border) and the /worldborder command.",
+                "Clients need the mod to see and collide with the border; the server still damages players outside it." })
+        @Config.DefaultBoolean(true)
+        @Config.RequiresMcRestart
+        public boolean enabled;
     }
 
     @Config.RequiresMcRestart
