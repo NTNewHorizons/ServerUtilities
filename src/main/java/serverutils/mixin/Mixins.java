@@ -92,6 +92,10 @@ public enum Mixins implements IMixins {
             .setPhase(Phase.EARLY)
             .setApplyIf(() -> mixins.modernTabOverlay)
             .addClientMixins("forge.MixinGuiIngameForge_ModernTab")),
+    WORLD_BORDER(new MixinBuilder("Modern world border: entities collide with the border")
+            .setPhase(Phase.EARLY)
+            .setApplyIf(() -> world_border.enabled)
+            .addCommonMixins("minecraft.worldborder.MixinWorld_WorldBorderCollision")),
     ;
     // spotless:on
 

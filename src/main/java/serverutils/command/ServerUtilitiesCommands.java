@@ -169,6 +169,10 @@ public class ServerUtilitiesCommands {
             event.registerServerCommand(new CmdPregen());
         }
 
+        if (ServerUtilitiesConfig.world_border.enabled) {
+            event.registerServerCommand(new CmdWorldBorder());
+        }
+
         if (ServerUtilitiesConfig.transfer.enabled) {
             event.registerServerCommand(new TransferCommand());
         }
