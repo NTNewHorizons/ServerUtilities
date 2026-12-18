@@ -6,6 +6,7 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.world.BlockEvent;
+import net.minecraftforge.event.world.WorldEvent;
 
 import com.gtnewhorizon.gtnhlib.eventbus.EventBusSubscriber;
 
@@ -16,7 +17,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 import serverutils.ServerUtilitiesConfig;
 import serverutils.events.universe.UniverseClosedEvent;
 import serverutils.events.universe.UniverseLoadedEvent;
-import serverutils.events.universe.UniverseSavedEvent;
+import serverutils.lib.data.Universe;
 
 @EventBusSubscriber
 public class WorldBorderEventHandler {
@@ -34,13 +35,20 @@ public class WorldBorderEventHandler {
         WorldBorders.load(event.getUniverse().dataFolder);
     }
 
+    /**
+     * Saves alongside the overworld save, independently of {@code Universe.needsSaving} (UniverseSavedEvent only fires
+     * when universe data itself changed). A failed write keeps the borders dirty and is retried on the next save.
+     */
     @SubscribeEvent
-    public static void onUniverseSaved(UniverseSavedEvent event) {
-        WorldBorders.save(event.getUniverse().dataFolder, false);
+    public static void onWorldSaved(WorldEvent.Save event) {
+        if (!event.world.isRemote && event.world.provider.dimensionId == 0 && Universe.loaded()) {
+            WorldBorders.save(Universe.get().dataFolder, false);
+        }
     }
 
     @SubscribeEvent
     public static void onUniverseClosed(UniverseClosedEvent event) {
+        WorldBorders.save(event.getUniverse().dataFolder, false);
         WorldBorders.clearServer();
     }
 

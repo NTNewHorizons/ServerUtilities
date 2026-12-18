@@ -10,6 +10,7 @@ import org.jetbrains.annotations.Nullable;
 
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
+import serverutils.ServerUtilities;
 import serverutils.lib.util.NBTUtils;
 import serverutils.net.MessageWorldBorder;
 
@@ -108,9 +109,14 @@ public final class WorldBorders {
         dirty = false;
     }
 
-    public static void save(File dataFolder, boolean force) {
+    /**
+     * Writes the server borders synchronously. {@link #dirty} stays set if the write fails, so the next save retries.
+     *
+     * @return false if a write was needed and failed
+     */
+    public static boolean save(File dataFolder, boolean force) {
         if (!dirty && !force && !anyMoving()) {
-            return;
+            return true;
         }
 
         NBTTagCompound nbt = new NBTTagCompound();
@@ -121,8 +127,15 @@ public final class WorldBorders {
             nbt.setTag(Integer.toString(entry.getIntKey()), tag);
         }
 
-        NBTUtils.writeNBTSafe(new File(dataFolder, FILE_NAME), nbt);
-        dirty = false;
+        boolean success = NBTUtils.writeNBTChecked(new File(dataFolder, FILE_NAME), nbt);
+
+        if (success) {
+            dirty = false;
+        } else {
+            ServerUtilities.LOGGER.error("Failed to save world borders to {}", FILE_NAME);
+        }
+
+        return success;
     }
 
     private static boolean anyMoving() {
